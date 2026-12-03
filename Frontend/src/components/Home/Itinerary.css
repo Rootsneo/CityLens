@@ -1,0 +1,390 @@
+:root {
+  --app-bg-dark: #0f0f11;
+  --panel-card-bg: #1b1b1f;
+  --text-primary: #f5f5f7;
+  --text-secondary: #9ba1a6;
+  --gradient-start-cyan: #3bcbc5;
+  --gradient-end-pink: #c83ccb;
+  --cyan-glow-rgba: rgba(59, 203, 197, 0.45);
+  
+  /* Theme-matched game parameters */
+  --zooba-node-core: #c83ccb;
+  --zooba-node-shadow: #731e75;
+}
+
+.itinerary-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--app-bg-dark);
+  color: var(--text-primary);
+  box-sizing: border-box;
+  padding-bottom: 24px;
+  position: relative;
+}
+
+/* --- App Layout Headers --- */
+.itinerary-header {
+  padding: 20px 16px 12px 16px;
+  padding-bottom: 0px;
+}
+
+.itinerary-tag {
+  background: linear-gradient(135deg, var(--gradient-start-cyan), var(--gradient-end-pink));
+  color: #ffffff;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.itinerary-title-gradient {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 12px 0;
+  background: linear-gradient(135deg, var(--gradient-start-cyan), var(--gradient-end-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.city-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--panel-card-bg);
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  color: var(--gradient-start-cyan);
+  font-weight: 600;
+  border: 1px solid rgba(59, 203, 197, 0.15);
+}
+
+.lumi-message-bubble-glow {
+  margin: 12px 16px 24px 16px;
+  background-color: var(--panel-card-bg);
+  border: 1.5px solid var(--gradient-start-cyan);
+  box-shadow: 0 0 16px var(--cyan-glow-rgba);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+}
+
+.lumi-avatar-mini {
+  font-size: 24px;
+}
+
+.lumi-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #e3e3e6;
+  font-weight: 500;
+}
+
+/* --- Zooba Track Wrapper Frame Work --- */
+.zooba-map-section {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.scroll-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  margin-bottom: 8px;
+}
+
+.scroll-header-row h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.scroll-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.zooba-track-viewport-1 {
+  width: 100%;
+  overflow-x: auto;
+  padding: 40px 0 60px 0; 
+  scrollbar-width: none;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.zooba-track-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.zooba-track-content {
+  display: flex;
+  position: relative;
+  height: 200px;
+}
+
+/* Dynamic SVG Track Sheet overlay masking */
+.zooba-svg-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 200px;
+  z-index: 1;
+  pointer-events: none; /* Keeps background path fully click-through friendly */
+}
+
+/* Node layout structure column block */
+.zooba-step-wrapper {
+  position: relative;
+  width: 180px; /* Base spacing interval constraint matching JS calculations */
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Alternating grid node positional alignments */
+.zooba-step-wrapper.node-top .zooba-milestone-node {
+  transform: translateY(-50px);
+}
+
+.zooba-step-wrapper.node-bottom .zooba-milestone-node {
+  transform: translateY(50px);
+}
+
+/* --- Gaming Styled 3D Core Node Buttons --- */
+.zooba-milestone-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  z-index: 5;
+}
+
+.zooba-node-button {
+  width: 56px;
+  height: 52px;
+  background-color: var(--zooba-node-core);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 6px 0 var(--zooba-node-shadow), 0 10px 16px rgba(0,0,0,0.5);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.zooba-milestone-node:hover .zooba-node-button {
+  transform: scale(1.06);
+  background-color: #df4fe2;
+}
+
+.zooba-milestone-node:active .zooba-node-button {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--zooba-node-shadow), 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.node-flag-icon {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: -1px;
+}
+
+.node-number {
+  font-size: 13px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+}
+
+/* --- Floating Meta Info Text Elements Labels --- */
+.zooba-node-label {
+  position: absolute;
+  width: 155px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-top .zooba-node-label {
+  top: 68px;
+}
+
+.node-bottom .zooba-node-label {
+  bottom: 68px;
+}
+
+.node-location-name {
+  margin: 0 0 5px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.node-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #ffffff;
+  background-color: #111115;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.node-time-badge .time-icon {
+  font-size: 12px;
+  color: var(--gradient-start-cyan);
+}
+
+/* --- Overlay Popup Modals --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content-card {
+  background-color: var(--panel-card-bg);
+  width: 100%;
+  max-width: 400px;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(59, 203, 197, 0.2);
+  animation: modalScaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalScaleUp {
+  from { transform: scale(0.9) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(9, 9, 11, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modal-image-banner {
+  width: 100%;
+  height: 200px;
+  position: relative;
+}
+
+.modal-image-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-image-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(to top, var(--panel-card-bg), transparent);
+}
+
+.modal-body {
+  padding: 20px 24px 24px 24px;
+}
+
+.modal-place-title {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.modal-time-metric {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--gradient-start-cyan);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.modal-time-metric .icon {
+  font-size: 15px;
+}
+
+.modal-place-desc {
+  margin: 0 0 24px 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.modal-nav-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #2ebbb5, #1fa39e);
+  color: #0b0f12;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(46, 187, 181, 0.2);
+}
+
+.itinerary-loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-secondary);
+}
+
+.leaflet-routing-container {
+  display: none !important;
+}

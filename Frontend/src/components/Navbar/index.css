@@ -1,0 +1,279 @@
+.navbar-wrapper {
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
+  min-height: 60px;
+
+  padding: 0 18px;
+
+  background: rgba(255, 255, 255, 0.25);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  border-radius: 20px;
+
+  box-sizing: border-box;
+}
+
+.icon-btn {
+  color: white;
+}
+
+.header-right-icons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: white;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333;
+  transition: color 0.2s ease, transform 0.1s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Style for when the camera toggle state is true */
+.icon-btn.active-toggle {
+  color: #007bff; /* Gives it a highlighted active blue color */
+}
+
+/* Drawer styles */
+.mobile-nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #16171d;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.mobile-nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.menu-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.menu-list {
+  width: 90%;
+  padding: 28px 24px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.menu-item {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+}
+
+.menu-item a {
+  text-decoration: none;
+  color: white;
+}
+
+.community-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.community-badge {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.community-badge::before {
+  content: "← ";
+  font-weight: bold;
+}
+.active-toggle {
+  color: #ffd166;
+}
+.icon-btn {
+  background: none;
+  border: none;
+
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.active-toggle {
+  background: linear-gradient(
+    135deg,
+    #0575e6,
+    #00f260
+  );
+
+  color: white;
+
+  box-shadow:
+    0 0 15px rgba(0, 242, 96, 0.5);
+}
+
+:root {
+  --app-dark-canvas: #0f0f11;
+  --panel-card-surface: #222226;          /* Deep rich background matching your screenshot */
+  --item-bg-surface: #333337;             /* Soft gray for individual menu items */
+  --text-core-light: #ffffff;
+  --text-muted-gray: #9ba1a6;
+  
+  /* Brand Glow Accent Systems */
+  --neon-cyan-accent: #3bcbc5;
+  --neon-pink-accent: #c83ccb;
+  --cyan-glow-bloom: rgba(59, 203, 197, 0.15);
+  --pink-glow-bloom: rgba(200, 60, 203, 0.15);
+}
+
+.menu-container {
+  padding: 20px 16px;
+  max-width: 360px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;  /* Forces absolute vertical centering for all items */
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  background-color: var(--item-bg-surface);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Base text setups inside link selectors */
+.menu-item a {
+  color: var(--text-core-light);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.2px;
+  transition: color 0.2s ease;
+  user-select: none;
+}
+
+/* Micro Icon Circular wrapper configurations */
+.menu-icon-wrapper {
+  width: 40px;          /* Slightly larger to match app screenshots */
+  height: 40px;         /* Explicit lock to prevent vertical stretching */
+  border-radius: 12px;
+  display: inline-flex; /* Ensures content centers perfectly without expanding */
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.25s ease;
+  flex-shrink: 0;       /* Prevents flexbox squishing */
+}
+
+.menu-icon-wrapper.cyan { color: var(--neon-cyan-accent); }
+.menu-icon-wrapper.pink { color: var(--neon-pink-accent); }
+.menu-icon-wrapper.lumi { font-size: 18px; }
+
+/* --- Hover State Mechanics & Animations --- */
+.menu-item:hover {
+  background-color: #3a3a40;
+  transform: translateX(4px);
+}
+
+/* Cyan items hover mapping rules */
+.menu-item:has(.cyan):hover {
+  border-color: rgba(59, 203, 197, 0.4);
+  box-shadow: inset 0 0 12px var(--cyan-glow-bloom);
+}
+.menu-item:has(.cyan):hover .menu-icon-wrapper.cyan {
+  background-color: rgba(59, 203, 197, 0.15);
+  border-color: var(--neon-cyan-accent);
+  box-shadow: 0 0 12px var(--cyan-glow-bloom);
+}
+
+/* Pink items hover mapping rules */
+.menu-item:has(.pink):hover {
+  border-color: rgba(200, 60, 203, 0.4);
+  box-shadow: inset 0 0 12px var(--pink-glow-bloom);
+}
+.menu-item:has(.pink):hover .menu-icon-wrapper.pink {
+  background-color: rgba(200, 60, 203, 0.15);
+  border-color: var(--neon-pink-accent);
+  box-shadow: 0 0 12px var(--pink-glow-bloom);
+}
+
+/* Specialized AI Lumi Assistant hover logic state */
+.menu-item:has(.lumi):hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(90deg, rgba(59, 203, 197, 0.1) 0%, rgba(200, 60, 203, 0.1) 100%);
+  box-shadow: 0 4px 20px rgba(59, 203, 197, 0.15);
+}
+.menu-item:has(.lumi):hover .menu-icon-wrapper.lumi {
+  background-color: #1b1b1f;
+  border-color: var(--neon-cyan-accent);
+  transform: scale(1.08) rotate(-6deg);
+}
+
+/* Active push feedback */
+.menu-item:active {
+  transform: scale(0.97) translateX(2px);
+}

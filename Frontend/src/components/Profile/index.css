@@ -1,0 +1,506 @@
+:root {
+  --canvas-dark-bg: #0f0f11;
+  --surface-card-panel: #1b1b1f;
+  --text-core-bright: #f5f5f7;
+  --text-dim-slate: #9ba1a6;
+  
+  /* Brand Glow Palettes from UI specs */
+  --cyan-neon-glow: #3bcbc5;
+  --pink-neon-glow: #c83ccb;
+  --cyan-glow-bloom: rgba(59, 203, 197, 0.15);
+}
+
+.profile-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--canvas-dark-bg);
+  color: var(--text-core-bright);
+  padding: 24px 16px;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+/* --- Header Menu Actions bar layout --- */
+.profile-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.profile-header-nav h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-core-bright);
+}
+
+.profile-back-btn {
+  background-color: var(--surface-card-panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--cyan-neon-glow);
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s ease, border-color 0.2s ease;
+}
+
+.profile-back-btn:hover {
+  border-color: var(--cyan-neon-glow);
+  transform: scale(1.04);
+}
+
+/* --- Profile Hero Card Segment layout --- */
+.profile-hero-card {
+  background-color: var(--surface-card-panel);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 28px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  margin-bottom: 20px;
+}
+
+.avatar-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.profile-avatar-img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--cyan-neon-glow);
+  box-shadow: 0 0 16px var(--cyan-glow-bloom);
+}
+
+.avatar-online-ping {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  background-color: #00e676;
+  border: 3px solid var(--surface-card-panel);
+  border-radius: 50%;
+}
+
+.profile-name-heading {
+  margin: 0 0 6px 0;
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--text-core-bright), #b0b3b8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.profile-meta-email {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-dim-slate);
+}
+
+.meta-icon {
+  color: var(--cyan-neon-glow);
+}
+
+/* --- Reusable Interface Panels Blocks --- */
+.profile-section-panel {
+  background-color: var(--surface-card-panel);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-dim-slate);
+}
+
+/* Preferences Matrix Layout node configurations */
+.preference-meta-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.pref-item-node {
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 12px 16px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pref-label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e3e3e6;
+}
+
+.node-icon {
+  font-size: 18px;
+}
+.node-icon.cyan { color: var(--cyan-neon-glow); }
+.node-icon.pink { color: var(--pink-neon-glow); }
+
+.pref-value-tag {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan-neon-glow);
+  background-color: rgba(59, 203, 197, 0.08);
+  padding: 4px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(59, 203, 197, 0.15);
+}
+
+/* Quick Performance Analytics counters styling definitions */
+.profile-quick-stats-row {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-pill-box {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-counter {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-core-bright);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-dim-slate);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
+/* --- Timeline Architecture Styles --- */
+.visited-places-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 10px;
+}
+
+.timeline-event-card {
+  display: flex;
+  gap: 20px;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+/* Creates connecting timeline trailing track bar layout components */
+.timeline-event-card::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  bottom: -14px;
+  width: 2px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.timeline-event-card:last-child::before {
+  display: none;
+}
+
+.timeline-indicator-node {
+  position: relative;
+  z-index: 2;
+  margin-top: 4px;
+}
+
+.node-dot-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--canvas-dark-bg);
+  border: 3px solid var(--pink-neon-glow);
+  box-shadow: 0 0 8px rgba(200, 60, 203, 0.4);
+}
+
+.timeline-content-pane {
+  flex: 1;
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+.timeline-content-pane h4 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-core-bright);
+}
+
+.timeline-date-stamp {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-dim-slate);
+  font-weight: 500;
+}
+
+/* --- Fallback Status Screen Interfaces system styling templates --- */
+.profile-status-screen {
+  background-color: var(--canvas-dark-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim-slate);
+  font-size: 14px;
+  gap: 16px;
+  text-align: center;
+  padding: 20px;
+}
+
+.profile-loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3.5px solid rgba(59, 203, 197, 0.1);
+  border-top-color: var(--cyan-neon-glow);
+  border-radius: 50%;
+  animation: profileSpin 0.8s linear infinite;
+}
+
+.profile-error-glow {
+  border: 1px dashed rgba(255, 85, 85, 0.25);
+  background-color: rgba(255, 85, 85, 0.03);
+  padding: 24px;
+  border-radius: 20px;
+  color: #ff5555;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-error-back-btn {
+  margin-top: 8px;
+  background-color: var(--surface-card-panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-core-bright);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.empty-history-notice {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-dim-slate);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.empty-icon {
+  font-size: 32px;
+  opacity: 0.25;
+}
+
+@keyframes profileSpin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* --- Header Edit Control Actions Elements --- */
+.profile-edit-toggle-action-btn {
+  margin-left: auto;
+  background-color: rgba(59, 203, 197, 0.06);
+  border: 1px solid rgba(59, 203, 197, 0.2);
+  color: var(--cyan-neon-glow);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-edit-toggle-action-btn:hover {
+  background-color: rgba(59, 203, 197, 0.15);
+  border-color: var(--cyan-neon-glow);
+  transform: translateY(-1px);
+}
+
+.profile-editing-actions-wrapper {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-action-circle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.profile-action-circle-btn:active {
+  transform: scale(0.95);
+}
+
+.profile-action-circle-btn.cancel {
+  background-color: rgba(255, 85, 85, 0.08);
+  border-color: rgba(255, 85, 85, 0.2);
+  color: #ff5555;
+}
+
+.profile-action-circle-btn.confirm {
+  background-color: rgba(0, 230, 118, 0.08);
+  border-color: rgba(0, 230, 118, 0.2);
+  color: #00e676;
+}
+
+/* --- Inline Input Modification Subsystems Styles --- */
+.edit-input-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.width-full-scale {
+  width: 100%;
+}
+
+.width-full-scale-override {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+.margin-top-sm {
+  margin-top: 12px;
+}
+
+.edit-input-sublabel {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-dim-slate);
+  letter-spacing: 0.5px;
+  font-weight: 700;
+  padding-left: 4px;
+}
+
+.profile-inline-input {
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: var(--text-core-bright);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.profile-inline-input:focus {
+  outline: none;
+  border-color: var(--cyan-neon-glow);
+  background-color: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 10px rgba(59, 203, 197, 0.15);
+}
+
+.profile-inline-input.text-center-align {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* --- Vertical Container Expansion Panel updates --- */
+.pref-item-node-flex-column {
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  padding-bottom: 12px;
+}
+
+.pref-item-node-flex-column .pref-item-node {
+  background-color: transparent;
+  border: none;
+}
+
+.editing-select-wrapper {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.border-focus-glow {
+  width: 100%;
+}
+
+.input-helper-tip {
+  font-size: 11px;
+  color: var(--text-dim-slate);
+  margin-top: 4px;
+  opacity: 0.7;
+}
+
+/* Button micro loading spinner */
+.btn-mini-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0, 230, 118, 0.2);
+  border-top-color: #00e676;
+  border-radius: 50%;
+  animation: profileSpin 0.6s linear infinite;
+}

@@ -1,0 +1,125 @@
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
+  background-color: #121214;
+}
+
+.login-card {
+  width: 100%;
+  background: rgba(30, 30, 34, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 36px 24px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+.login-header {
+  margin-bottom: 28px;
+}
+
+/* Glassmorphic icon badge to substitute the mascot with a lens vibe */
+.brand-mascot-glow {
+  width: 64px;
+  height: 64px;
+  background: rgba(0, 242, 254, 0.06);
+  border: 1px solid rgba(0, 242, 254, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+  font-size: 1.6rem;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.1);
+}
+
+.login-card h2 {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px 0;
+}
+
+.login-card .subtitle {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 4px 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.input-group:focus-within {
+  border-color: #00f2fe;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+}
+
+.input-icon {
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.input-group input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 12px 0;
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.input-group input::placeholder {
+  color: #6b7280;
+}
+
+/* Beautiful cyan-to-green gradient styled after your Scan button */
+.theme-gradient-btn {
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 35%, #00e4d0 100%);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 14px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  outline: none;
+  box-shadow: 0 4px 20px rgba(0, 228, 208, 0.35);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 12px;
+}
+
+.theme-gradient-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0, 242, 254, 0.5);
+}
+
+.theme-gradient-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(0, 228, 208, 0.3);
+}
