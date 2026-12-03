@@ -1,0 +1,22 @@
+### Basic Chat Test
+
+POST http://127.0.0.1:8000/chat
+Content-Type: application/json
+
+{
+    "userId": "6a2d0a09b4d61c0cf93b183e",
+    "message": "I am in mumbail for 3 days give me some plan for a trip"
+}
+
+### Full CityLens Test
+
+POST http://127.0.0.1:8000/chat
+Content-Type: application/json
+
+{
+    "userId": "684c12ab34ef56cd78ab9012",
+    "message": "Tell me about this restraunt should i have dinner here?",
+    "imageUrl": "https://b.zmtcdn.com/data/pictures/9/41059/a0721676a21712cec5b55f56b9dcf315.jpg?fit=around|750:500&crop=750:500;*,*",
+    "latitude": 19.1961,
+    "longitude": 72.9670
+}
